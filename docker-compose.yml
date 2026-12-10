@@ -29,5 +29,13 @@ services:
       db:
         condition: service_healthy
 
+  frontend:
+    build: ./frontend
+    container_name: plureth_frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
 volumes:
   plureth_pgdata:
