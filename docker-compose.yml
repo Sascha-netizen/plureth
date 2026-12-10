@@ -1,0 +1,17 @@
+services:
+  db:
+    image: postgres:16
+    container_name: plureth_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: plureth
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: plureth
+    ports:
+      - "5432:5432"
+    volumes:
+      - plureth_pgdata:/var/lib/postgresql/data
+
+volumes:
+  plureth_pgdata:
+  
