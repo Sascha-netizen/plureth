@@ -1,5 +1,7 @@
 import type { NextConfig } from "next";
 
+const backend = process.env.BACKEND_URL ?? "http://localhost:8000";
+
 const nextConfig: NextConfig = {
   /* config options here */
   experimental: {
@@ -14,6 +16,12 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  skipTrailingSlashRedirect: true,
+  async rewrites() {
+    return [
+      {source: "/api/:path*", destination: `${backend}/api/:path*/`},
+    ];
   },
 };
 
