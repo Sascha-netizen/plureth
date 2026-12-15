@@ -10,5 +10,10 @@ RUN pnpm install --frozen-lockfile
 
 COPY . .
 
+ARG BACKEND_URL=http://localhost:8000
+ENV BACKEND_URL=${BACKEND_URL}
+
+RUN pnpm build
+
 EXPOSE 3000
-CMD ["pnpm", "dev", "--hostname", "0.0.0.0"]
+CMD ["sh", "-c", "exec pnpm start --hostname 0.0.0.0 --port ${PORT:-3000}"]
