@@ -16,9 +16,10 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-from accounts.views import health
+from accounts.views import health, RegisterView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('api/health/', health)
+    path('api/health/', health),
+    path('api/auth/register/', RegisterView.as_view(), name='register')
 ]
