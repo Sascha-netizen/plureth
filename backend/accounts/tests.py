@@ -15,3 +15,19 @@ class RegisterTests(APITestCase):
 
         self.assertEqual(response.status_code, status.HTTP_201_CREATED)
         self.assertTrue(User.objects.filter(email="sam@example.com").exists())
+
+
+    def test_duplicate_email_is_refused(self):
+        User.objects.create_user(email="sam@example.com", password="green-tractor-58-lamp")
+        data = {"email": "sam@example.com", "password": "green-tractor-58-lamp"}
+        response = self.client.post(reverse("register"), data, format="json")
+
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertEqual(User.objects.count(), 1)
+
+
+    def test_weak_password_is_refused(self):
+        data = {"email": "sam@example.com", "password": "weak"}
+        response = self.client.post(reverse("register"), data, format="json")
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertEqual(User.objects.count(), 0)
