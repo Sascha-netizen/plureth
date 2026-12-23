@@ -1,7 +1,7 @@
 from django.contrib.auth import get_user_model
 from django.urls import reverse
 from rest_framework import status
-from rest_framework.test import APITestCase
+from rest_framework.test import APITestCase, APIClient
 
 User = get_user_model()
 
@@ -57,4 +57,12 @@ class LoginTests(APITestCase):
 
         self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
         self.assertNotIn("_auth_user_id", self.client.session)
+
+    def test_login_without_csrf_token_is_refused(self):
+        client = APIClient(enforce_csrf_checks=True)
+        data = {"email": "sam@example.com", "password": "green-tractor-58-lamp"}
+        response = client.post(reverse("login"), data, format="json")
+
+        self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
+        self.assertNotIn("_auth_user_id", client.session)
 

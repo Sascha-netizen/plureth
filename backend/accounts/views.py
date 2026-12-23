@@ -2,6 +2,8 @@ from django.http import JsonResponse
 from django.contrib.auth import login
 from rest_framework import generics, permissions
 from rest_framework.response import Response
+from django.utils.decorators import method_decorator
+from django.views.decorators.csrf import csrf_protect
 from .serializers import RegisterSerializer, LoginSerializer
 
 
@@ -14,6 +16,7 @@ class RegisterView(generics.CreateAPIView):
     permission_classes = [permissions.AllowAny]
 
 
+@method_decorator(csrf_protect, name='dispatch')
 class LoginView(generics.GenericAPIView):
     serializer_class = LoginSerializer
     permission_classes = [permissions.AllowAny]
