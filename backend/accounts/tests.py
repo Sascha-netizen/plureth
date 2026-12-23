@@ -1,5 +1,4 @@
 from django.contrib.auth import get_user_model
-from django.test import client
 from django.urls import reverse
 from rest_framework import status
 from rest_framework.test import APITestCase, APIClient
@@ -91,3 +90,20 @@ class LogoutTests(APITestCase):
 
         self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
         self.assertIn("_auth_user_id", enforce_csrf_client.session)
+
+
+class MeTests(APITestCase):
+    def setUp(self):
+        self.user = User.objects.create_user(email="sam@example.com", password="green-tractor-58-lamp")
+
+    def test_logged_in_user_gets_their_own_email(self):
+        self.client.login(email="sam@example.com", password="green-tractor-58-lamp")
+        response = self.client.get(reverse("me"))
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data["email"], "sam@example.com")
+
+    def test_logged_out_visitor_gets_403(self):
+        response = self.client.get(reverse("me"))
+        
+        self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
