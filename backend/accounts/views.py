@@ -4,7 +4,7 @@ from rest_framework import generics, permissions
 from rest_framework.response import Response
 from rest_framework import status
 from django.utils.decorators import method_decorator
-from django.views.decorators.csrf import csrf_protect
+from django.views.decorators.csrf import csrf_protect, ensure_csrf_cookie
 from .serializers import RegisterSerializer, LoginSerializer
 
 
@@ -52,3 +52,13 @@ class MeView(generics.GenericAPIView):
             "message": "User details retrieved successfully"
         }
         return Response(respond)
+
+
+@method_decorator(ensure_csrf_cookie, name='dispatch')
+class CsrfView(generics.GenericAPIView):
+    permission_classes = [permissions.AllowAny]
+
+    def get(self, request, *args, **kwargs):
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+

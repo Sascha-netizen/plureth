@@ -16,7 +16,7 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-from accounts.views import health, RegisterView, LoginView, LogoutView, MeView
+from accounts.views import health, RegisterView, LoginView, LogoutView, MeView, CsrfView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -25,4 +25,5 @@ urlpatterns = [
     path('api/auth/login/', LoginView.as_view(), name='login'),
     path('api/auth/logout/', LogoutView.as_view(), name='logout'),
     path('api/auth/me/', MeView.as_view(), name='me'),
+    path('api/auth/csrf/', CsrfView.as_view(), name='csrf'),
 ]

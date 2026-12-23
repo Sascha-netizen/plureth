@@ -107,3 +107,14 @@ class MeTests(APITestCase):
         response = self.client.get(reverse("me"))
         
         self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
+
+
+class CsrfTests(APITestCase):
+    def test_visitor_receives_csrf_token(self):
+        response = self.client.get(reverse("csrf"))
+
+        self.assertEqual(response.status_code, status.HTTP_204_NO_CONTENT)
+        self.assertIn("csrftoken", response.cookies)
+
+        
+        
