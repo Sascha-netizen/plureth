@@ -1,12 +1,31 @@
-from rest_framework import generics, permissions
-from .serializers import RegisterSerializer
-
 from django.http import JsonResponse
+from django.contrib.auth import login
+from rest_framework import generics, permissions
+from rest_framework.response import Response
+from .serializers import RegisterSerializer, LoginSerializer
 
 
 def health(request):
     return JsonResponse({"status": "ok"})
 
+
 class RegisterView(generics.CreateAPIView):
     serializer_class = RegisterSerializer
     permission_classes = [permissions.AllowAny]
+
+
+class LoginView(generics.GenericAPIView):
+    serializer_class = LoginSerializer
+    permission_classes = [permissions.AllowAny]
+
+    def post(self, request, *args, **kwargs):
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        user = serializer.validated_data['user']
+        login(request, user=user)
+        respond = {
+            "email": user.email,
+            "message": "Login successful"
+        }
+        return Response(respond)
+       

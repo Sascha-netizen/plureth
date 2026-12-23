@@ -31,3 +31,30 @@ class RegisterTests(APITestCase):
         response = self.client.post(reverse("register"), data, format="json")
         self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
         self.assertEqual(User.objects.count(), 0)
+
+
+class LoginTests(APITestCase):
+    def setUp(self):
+        self.user = User.objects.create_user(email="sam@example.com", password="green-tractor-58-lamp")
+
+    def test_valid_login(self):
+        data = {"email": "sam@example.com", "password": "green-tractor-58-lamp"}
+        response = self.client.post(reverse("login"), data, format="json")
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertIn("_auth_user_id", self.client.session)
+
+    def test_wrong_password_is_refused(self):
+        data = {"email": "sam@example.com", "password": "wrong-password"}
+        response = self.client.post(reverse("login"), data, format="json")
+
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertNotIn("_auth_user_id", self.client.session)
+
+    def test_unknown_email_is_refused(self):
+        data = {"email": "unknown@example.com", "password": "wrong-password"}
+        response = self.client.post(reverse("login"), data, format="json")
+
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertNotIn("_auth_user_id", self.client.session)
+
