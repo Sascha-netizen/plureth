@@ -1,7 +1,8 @@
 from django.http import JsonResponse
-from django.contrib.auth import login
+from django.contrib.auth import login, logout
 from rest_framework import generics, permissions
 from rest_framework.response import Response
+from rest_framework import status
 from django.utils.decorators import method_decorator
 from django.views.decorators.csrf import csrf_protect
 from .serializers import RegisterSerializer, LoginSerializer
@@ -31,4 +32,11 @@ class LoginView(generics.GenericAPIView):
             "message": "Login successful"
         }
         return Response(respond)
-       
+
+
+class LogoutView(generics.GenericAPIView):
+    permission_classes = [permissions.IsAuthenticated]
+    
+    def post(self, request, *args, **kwargs):
+        logout(request)
+        return Response(status=status.HTTP_204_NO_CONTENT)
