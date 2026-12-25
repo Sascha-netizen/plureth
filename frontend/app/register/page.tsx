@@ -1,9 +1,29 @@
 "use client";
 
+function getCookie(name: string) {
+  return document.cookie
+    .split("; ")
+    .find((row) => row.startsWith(name + "="))
+    ?.split("=")[1];
+}
+
 export default function RegisterPage() {
-  function register(formData: FormData) {
-    const email = formData.get("email");
-    console.log("Submitting", email);
+  async function register(formData: FormData) {
+    await fetch("/api/auth/csrf/");
+
+    const response = await fetch("/api/auth/register/", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-CSRFToken": getCookie("csrftoken") ?? "",
+      },
+      body: JSON.stringify({
+        email: formData.get("email"),
+        password: formData.get("password"),
+      }),
+    });
+
+    console.log(response.status, await response.text());
   }
 
   return (
