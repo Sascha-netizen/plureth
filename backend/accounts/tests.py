@@ -32,6 +32,14 @@ class RegisterTests(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
         self.assertEqual(User.objects.count(), 0)
 
+    def test_register_without_csrf_token_is_rejected(self):
+        client = APIClient(enforce_csrf_checks=True)  
+    
+        response = client.post(reverse("register"), data = {"email": "sam@example.com", "password": "green-tractor-58-lamp"}, format="json",)
+    
+        self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
+        self.assertFalse(User.objects.filter(email="sam@example.com").exists())
+
 
 class LoginTests(APITestCase):
     def setUp(self):
@@ -116,5 +124,4 @@ class CsrfTests(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_204_NO_CONTENT)
         self.assertIn("csrftoken", response.cookies)
 
-        
-        
+    
