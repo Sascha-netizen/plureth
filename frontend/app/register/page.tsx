@@ -26,9 +26,12 @@ export default function RegisterPage() {
     });
 
     if (response.ok) {
-      setMessage("Your registration was successful.")
+      setMessage("Your registration was successful.");
+    } else if (response.status === 400) {
+      const data = await response.json();
+      setMessage(Object.values(data).flat().join(" "));
     } else {
-      setMessage("The registration process was not successful. Please try again!")
+      setMessage("Something went wrong. Please try again.");
     }
   }
 
