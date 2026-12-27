@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 
 function getCookie(name: string) {
   return document.cookie
@@ -10,6 +11,7 @@ function getCookie(name: string) {
 
 export default function Login() {
   const [message, setMessage] = useState("");
+  const router = useRouter();
   async function login(formData: FormData) {
     await fetch("/api/auth/csrf/");
 
@@ -26,7 +28,7 @@ export default function Login() {
     });
 
     if (response.ok) {
-      setMessage("Your login was successful.");
+      router.push("/dashboard");
     } else if (response.status === 400) {
       const data = await response.json();
       setMessage(Object.values(data).flat().join(" "));
