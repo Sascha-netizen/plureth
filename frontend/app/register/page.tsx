@@ -1,4 +1,5 @@
 "use client";
+import { useState } from "react";
 
 function getCookie(name: string) {
   return document.cookie
@@ -8,6 +9,7 @@ function getCookie(name: string) {
 }
 
 export default function RegisterPage() {
+  const [message, setMessage] = useState("");
   async function register(formData: FormData) {
     await fetch("/api/auth/csrf/");
 
@@ -23,7 +25,11 @@ export default function RegisterPage() {
       }),
     });
 
-    console.log(response.status, await response.text());
+    if (response.ok) {
+      setMessage("Your registration was successful.")
+    } else {
+      setMessage("The registration process was not successful. Please try again!")
+    }
   }
 
   return (
@@ -53,6 +59,7 @@ export default function RegisterPage() {
         <button type="submit" className="rounded border p-2">
           Submit
         </button>
+        <p> {message} </p>
       </form>
     </main>
   );
