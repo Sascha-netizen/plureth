@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from 'next/link';
 
 function getCookie(name: string) {
   return document.cookie
@@ -66,6 +67,12 @@ export default function Login() {
         </button>
         <p> {message} </p>
       </form>
+      <p className="mt-4">
+        No account yet?{" "}
+        <Link href="/register" className="underline">
+          Register
+        </Link>
+      </p>
     </main>
   );
 }
