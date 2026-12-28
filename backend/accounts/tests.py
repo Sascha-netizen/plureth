@@ -116,6 +116,15 @@ class MeTests(APITestCase):
         
         self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
 
+    def test_user_can_choose_framework(self):
+        self.client.login(email="sam@example.com", password="green-tractor-58-lamp")
+        response = self.client.patch(reverse("me"), {"chosen_framework": "islam"}, format="json")
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.user.refresh_from_db()
+        self.assertEqual(self.user.chosen_framework, "islam")
+        
+
 
 class CsrfTests(APITestCase):
     def test_visitor_receives_csrf_token(self):

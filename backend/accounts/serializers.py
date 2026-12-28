@@ -34,3 +34,9 @@ class LoginSerializer(serializers.Serializer):
             raise serializers.ValidationError("Password or email is incorrect.  Please try again.")
         attrs['user'] = user
         return attrs
+
+
+class FrameworkSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = User
+        fields = ["chosen_framework"]
